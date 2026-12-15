@@ -1,3 +1,12 @@
+import {
+  Headphones,
+  LogOut,
+  Maximize,
+  Minimize,
+  Pause,
+  Play,
+  RotateCcw,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import {
   getSaladItemDurationSeconds,
@@ -100,37 +109,9 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
             className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#3E4654] bg-[#2C323C] text-slate-300 transition-colors hover:bg-[#353C48] hover:text-white focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none"
           >
             {isFullscreen ? (
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4.5 w-4.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 3v3a2 2 0 0 1-2 2H3" />
-                <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
-                <path d="M3 16h3a2 2 0 0 1 2 2v3" />
-                <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
-              </svg>
+              <Minimize className="h-4.5 w-4.5" aria-hidden="true" />
             ) : (
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4.5 w-4.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 3H5a2 2 0 0 0-2 2v3" />
-                <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
-                <path d="M3 16v3a2 2 0 0 0 2 2h3" />
-                <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
-              </svg>
+              <Maximize className="h-4.5 w-4.5" aria-hidden="true" />
             )}
           </button>
         )}
@@ -141,20 +122,7 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
           aria-label="Back to salad items"
           className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[#F04E6A] transition-colors hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none"
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-5 w-5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <polyline points="16 17 21 12 16 7" />
-            <line x1="21" y1="12" x2="9" y2="12" />
-          </svg>
+          <LogOut className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -171,20 +139,7 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
             color: hasAmbientActive ? item.color : '#cbd5e1',
           }}
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4.5 w-4.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z" />
-            <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-          </svg>
+          <Headphones className="h-4.5 w-4.5" aria-hidden="true" />
           {hasAmbientActive && (
             <span
               className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full"
@@ -334,19 +289,7 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
           aria-label="Reset timer"
           className="absolute -left-16 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#3E4654] bg-[#2C323C] text-slate-300 transition-colors hover:bg-[#353C48] hover:text-white focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none"
         >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4.5 w-4.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
+          <RotateCcw className="h-4.5 w-4.5" aria-hidden="true" />
         </button>
 
         <button
@@ -360,24 +303,13 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
           }}
         >
           {isRunning ? (
-            <svg
-              viewBox="0 0 24 24"
-              className="h-7 w-7"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <rect x="6" y="5" width="4.2" height="14" rx="1.2" />
-              <rect x="13.8" y="5" width="4.2" height="14" rx="1.2" />
-            </svg>
+            <Pause className="h-7 w-7" fill="currentColor" aria-hidden="true" />
           ) : (
-            <svg
-              viewBox="0 0 24 24"
+            <Play
               className="ml-0.5 h-7 w-7"
               fill="currentColor"
               aria-hidden="true"
-            >
-              <path d="M7.5 5.25a.75.75 0 0 1 1.13-.65l11 6.75a.75.75 0 0 1 0 1.3l-11 6.75A.75.75 0 0 1 7.5 18.75V5.25Z" />
-            </svg>
+            />
           )}
         </button>
       </div>

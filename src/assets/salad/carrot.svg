@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="carrot-grad" x1="20%" y1="15%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#FFB057" />
+      <stop offset="55%" stop-color="#FF7B29" />
+      <stop offset="100%" stop-color="#D94E0F" />
+    </linearGradient>
+  </defs>
+  <g transform="rotate(36 32 34)">
+    <path
+      d="M32 15c-4-7-9-10-12-8 2 4 6 8 10 9zm0 0c0-8 2-12 5-12 1 4-1 9-4 12zm0 0c5-6 10-8 12-5-3 4-7 6-11 6z"
+      fill="#62C844"
+    />
+    <path
+      d="M21 20c0-4 5-6 11-6s11 2 11 6l-7 33c-1 4-7 4-8 0z"
+      fill="url(#carrot-grad)"
+    />
+    <path
+      d="M25 26h7M30 34h8M27 42h6"
+      stroke="#B83D08"
+      stroke-width="2"
+      stroke-linecap="round"
+      opacity="0.45"
+    />
+    <ellipse cx="26.5" cy="25" rx="2" ry="6" fill="#FFFFFF" opacity="0.28" />
+  </g>
+</svg>

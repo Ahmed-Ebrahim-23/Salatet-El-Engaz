@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="lettuce-grad" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#94ED6B" />
+      <stop offset="65%" stop-color="#4BB84E" />
+      <stop offset="100%" stop-color="#2D8A38" />
+    </radialGradient>
+  </defs>
+  <path
+    d="M18 48c-7-4-9-14-4-20-2-6 3-13 10-13 4-6 14-6 18 0 7 0 12 7 10 14 5 6 3 15-4 19-4 5-11 7-16 6-5 1-10-1-14-6z"
+    fill="url(#lettuce-grad)"
+  />
+  <path
+    d="M23 43c-4-4-4-11 0-16 2-5 8-8 13-6 5-1 10 3 10 9 3 5 1 11-4 14"
+    fill="#7BE35E"
+    opacity="0.55"
+  />
+  <path
+    d="M32 52V24M32 37l-8-6M32 33l8-5M32 43l-7-4"
+    stroke="#C7F99C"
+    stroke-width="2.3"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

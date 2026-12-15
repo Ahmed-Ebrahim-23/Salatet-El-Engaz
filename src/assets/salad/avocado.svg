@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="avocado-pit" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#A66D43" />
+      <stop offset="65%" stop-color="#724322" />
+      <stop offset="100%" stop-color="#4B2A14" />
+    </radialGradient>
+  </defs>
+  <g transform="rotate(24 32 32)">
+    <path
+      d="M32 8c7 0 11 10 14 19 3 9 3 23-14 27-17-4-17-18-14-27 3-9 7-19 14-19z"
+      fill="#3F7E28"
+    />
+    <path
+      d="M32 12c5 0 8 8 11 16 2 8 2 19-11 22-13-3-13-14-11-22 3-8 6-16 11-16z"
+      fill="#D4EC65"
+    />
+    <circle cx="32" cy="36" r="8.5" fill="url(#avocado-pit)" />
+    <ellipse cx="29.5" cy="33" rx="2.5" ry="1.8" fill="#FFFFFF" opacity="0.3" />
+  </g>
+</svg>
