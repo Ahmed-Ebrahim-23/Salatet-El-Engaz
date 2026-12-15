@@ -351,5 +351,36 @@ export function SaladIcon({ id, className = 'h-16 w-16' }: SaladIconProps) {
           />
         </svg>
       );
+
+    case 'test':
+      return (
+        <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+          <defs>
+            <radialGradient id={`${uid}-test`} cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stopColor="#7DD3FC" />
+              <stop offset="55%" stopColor="#38BDF8" />
+              <stop offset="100%" stopColor="#0284C7" />
+            </radialGradient>
+          </defs>
+          <rect
+            x="26"
+            y="6"
+            width="12"
+            height="5"
+            rx="2.5"
+            fill="#94A3B8"
+          />
+          <rect x="30" y="10" width="4" height="5" fill="#64748B" />
+          <circle cx="32" cy="36" r="21" fill={`url(#${uid}-test)`} />
+          <circle cx="32" cy="36" r="15.5" fill="#0F172A" opacity="0.22" />
+          <path
+            d="M34 25l-6 11h5l-2 10 8-12h-5z"
+            fill="#FFFFFF"
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
   }
 }
