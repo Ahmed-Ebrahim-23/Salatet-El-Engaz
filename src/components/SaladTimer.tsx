@@ -5,7 +5,7 @@ import {
 } from '../data/saladItems';
 import { useFullscreen } from '../hooks/useFullscreen';
 import { formatTimerSeconds, useSaladTimer } from '../hooks/useSaladTimer';
-import { useSoundSettings } from '../hooks/useSoundSettings';
+import { useAmbientAudio, useSoundSettings } from '../hooks/useSoundSettings';
 import type { AmbientTrackId } from '../utils/timerStorage';
 import { SaladIcon } from './SaladIcon';
 
@@ -25,20 +25,17 @@ const AMBIENT_OPTIONS: readonly { id: AmbientTrackId; label: string }[] = [
 ] as const;
 
 export function SaladTimer({ item, onBack }: SaladTimerProps) {
-  const [isCompleted, setIsCompleted] = useState(false);
-  const sound = useSoundSettings(isCompleted);
+  const sound = useSoundSettings();
   const { remainingSeconds, progress, status, toggle, reset } = useSaladTimer(
     item.id,
     getSaladItemDurationSeconds(item),
     sound.chimeEnabled,
   );
+  const isRunning = status === 'running';
+  useAmbientAudio(sound.ambientTrack, sound.ambientVolume, isRunning);
   const { isFullscreen, isSupported, toggleFullscreen } = useFullscreen();
   const [isSoundMenuOpen, setIsSoundMenuOpen] = useState(false);
   const soundMenuRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    setIsCompleted(status === 'completed');
-  }, [status]);
 
   useEffect(() => {
     if (!isSoundMenuOpen) {
@@ -89,7 +86,6 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
   }, [toggle, onBack, isSoundMenuOpen]);
 
   const strokeDashoffset = CIRCUMFERENCE * (1 - progress);
-  const isRunning = status === 'running';
   const hasAmbientActive = sound.ambientTrack !== 'off';
 
   return (
@@ -276,6 +272,11 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
                   className="mt-2 w-full cursor-pointer"
                   style={{ accentColor: item.color }}
                 />
+                {!isRunning && (
+                  <p className="mt-2 text-[11px] text-slate-400">
+                    Plays while timer is running
+                  </p>
+                )}
               </div>
             )}
           </div>

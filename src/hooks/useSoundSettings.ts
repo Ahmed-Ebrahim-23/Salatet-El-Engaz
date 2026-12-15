@@ -12,7 +12,7 @@ import {
   type SoundSettings,
 } from '../utils/timerStorage';
 
-export function useSoundSettings(isTimerCompleted: boolean) {
+export function useSoundSettings() {
   const [settings, setSettings] = useState<SoundSettings>(() =>
     loadSoundSettings(),
   );
@@ -20,49 +20,6 @@ export function useSoundSettings(isTimerCompleted: boolean) {
   useEffect(() => {
     saveSoundSettings(settings);
   }, [settings]);
-
-  useEffect(() => {
-    if (settings.ambientTrack === 'off' || isTimerCompleted) {
-      stopAmbient();
-      return;
-    }
-
-    startAmbient(settings.ambientTrack, settings.ambientVolume);
-  }, [settings.ambientTrack, settings.ambientVolume, isTimerCompleted]);
-
-  useEffect(() => {
-    applyAmbientVolume(settings.ambientVolume);
-  }, [settings.ambientVolume]);
-
-  useEffect(() => {
-    if (settings.ambientTrack === 'off' || isTimerCompleted) {
-      return;
-    }
-
-    const handleUserGesture = () => {
-      resumeAmbientIfSuspended();
-    };
-
-    window.addEventListener('pointerdown', handleUserGesture, {
-      once: true,
-      passive: true,
-    });
-    window.addEventListener('keydown', handleUserGesture, {
-      once: true,
-      passive: true,
-    });
-
-    return () => {
-      window.removeEventListener('pointerdown', handleUserGesture);
-      window.removeEventListener('keydown', handleUserGesture);
-    };
-  }, [settings.ambientTrack, isTimerCompleted]);
-
-  useEffect(() => {
-    return () => {
-      stopAmbient();
-    };
-  }, []);
 
   const toggleChime = useCallback(() => {
     setSettings((prev) => ({
@@ -94,4 +51,55 @@ export function useSoundSettings(isTimerCompleted: boolean) {
     setAmbientTrack,
     setAmbientVolume,
   };
+}
+
+export function useAmbientAudio(
+  ambientTrack: AmbientTrackId,
+  ambientVolume: number,
+  isRunning: boolean,
+) {
+  useEffect(() => {
+    if (ambientTrack === 'off' || !isRunning) {
+      stopAmbient();
+      return;
+    }
+
+    startAmbient(ambientTrack, ambientVolume);
+  }, [ambientTrack, ambientVolume, isRunning]);
+
+  useEffect(() => {
+    if (ambientTrack !== 'off' && isRunning) {
+      applyAmbientVolume(ambientVolume);
+    }
+  }, [ambientTrack, ambientVolume, isRunning]);
+
+  useEffect(() => {
+    if (ambientTrack === 'off' || !isRunning) {
+      return;
+    }
+
+    const handleUserGesture = () => {
+      resumeAmbientIfSuspended();
+    };
+
+    window.addEventListener('pointerdown', handleUserGesture, {
+      once: true,
+      passive: true,
+    });
+    window.addEventListener('keydown', handleUserGesture, {
+      once: true,
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('pointerdown', handleUserGesture);
+      window.removeEventListener('keydown', handleUserGesture);
+    };
+  }, [ambientTrack, isRunning]);
+
+  useEffect(() => {
+    return () => {
+      stopAmbient();
+    };
+  }, []);
 }
