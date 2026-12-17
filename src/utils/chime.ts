@@ -31,7 +31,11 @@ export function playCompletionChime(): void {
       osc.start(start);
       osc.stop(start + 0.46);
     });
-  } catch {
 
+    window.setTimeout(() => {
+      void ctx.close().catch(() => undefined);
+    }, 750);
+  } catch {
+    // Ignore audio errors in unsupported or restricted environments
   }
 }

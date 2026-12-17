@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   resumeAmbientIfSuspended,
   setAmbientVolume as applyAmbientVolume,
@@ -58,14 +58,17 @@ export function useAmbientAudio(
   ambientVolume: number,
   isRunning: boolean,
 ) {
+  const volumeRef = useRef(ambientVolume);
+  volumeRef.current = ambientVolume;
+
   useEffect(() => {
     if (ambientTrack === 'off' || !isRunning) {
       stopAmbient();
       return;
     }
 
-    startAmbient(ambientTrack, ambientVolume);
-  }, [ambientTrack, ambientVolume, isRunning]);
+    startAmbient(ambientTrack, volumeRef.current);
+  }, [ambientTrack, isRunning]);
 
   useEffect(() => {
     if (ambientTrack !== 'off' && isRunning) {

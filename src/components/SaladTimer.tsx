@@ -1,5 +1,5 @@
 import { LogOut, Maximize, Minimize } from 'lucide-react';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import {
   getSaladItemDurationSeconds,
   type SaladItem,
@@ -27,7 +27,13 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
   );
   const isRunning = status === 'running';
   useAmbientAudio(sound.ambientTrack, sound.ambientVolume, isRunning);
-  const { isFullscreen, isSupported, toggleFullscreen } = useFullscreen();
+  const { isFullscreen, isSupported, toggleFullscreen, exitFullscreen } =
+    useFullscreen();
+
+  const handleBack = useCallback(() => {
+    void exitFullscreen();
+    onBack();
+  }, [exitFullscreen, onBack]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -39,13 +45,13 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
         event.preventDefault();
         toggle();
       } else if (event.code === 'Escape' && !document.fullscreenElement) {
-        onBack();
+        handleBack();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toggle, onBack]);
+  }, [toggle, handleBack]);
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center px-6 py-10">
@@ -68,7 +74,7 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
 
         <button
           type="button"
-          onClick={onBack}
+          onClick={handleBack}
           aria-label="Back to salad items"
           className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl text-[#F04E6A] transition-colors hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none"
         >

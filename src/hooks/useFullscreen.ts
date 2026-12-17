@@ -39,5 +39,17 @@ export function useFullscreen() {
     }
   }, [isSupported]);
 
-  return { isFullscreen, isSupported, toggleFullscreen };
+  const exitFullscreen = useCallback(async () => {
+    if (!isSupported || !document.fullscreenElement) {
+      return;
+    }
+
+    try {
+      await document.exitFullscreen();
+    } catch {
+
+    }
+  }, [isSupported]);
+
+  return { isFullscreen, isSupported, toggleFullscreen, exitFullscreen };
 }

@@ -79,6 +79,7 @@ export function useSaladTimer(
   const [status, setStatus] = useState<TimerStatus>(initialRef.current.status);
 
   const endTimeRef = useRef<number | null>(initialRef.current.endTime);
+  const remainingSecondsRef = useRef(initialRef.current.remainingSeconds);
   const chimeEnabledRef = useRef(chimeEnabled);
   const previousKeyRef = useRef(`${itemId}:${totalSeconds}`);
 
@@ -93,6 +94,7 @@ export function useSaladTimer(
       previousKeyRef.current = currentKey;
       const next = resolveInitialState(itemId, totalSeconds);
       endTimeRef.current = next.endTime;
+      remainingSecondsRef.current = next.remainingSeconds;
       setRemainingSeconds(next.remainingSeconds);
       setStatus(next.status);
       saveActiveTimer({
@@ -116,9 +118,13 @@ export function useSaladTimer(
   }, [itemId, totalSeconds]);
 
   const start = useCallback(() => {
-    const startingSeconds = remainingSeconds <= 0 ? totalSeconds : remainingSeconds;
+    const startingSeconds =
+      remainingSecondsRef.current <= 0
+        ? totalSeconds
+        : remainingSecondsRef.current;
     const nextEndTime = Date.now() + startingSeconds * 1000;
     endTimeRef.current = nextEndTime;
+    remainingSecondsRef.current = startingSeconds;
     setRemainingSeconds(startingSeconds);
     setStatus('running');
     saveActiveTimer({
@@ -128,14 +134,15 @@ export function useSaladTimer(
       remainingSeconds: startingSeconds,
       endTime: nextEndTime,
     });
-  }, [itemId, remainingSeconds, totalSeconds]);
+  }, [itemId, totalSeconds]);
 
   const pause = useCallback(() => {
     const left =
       endTimeRef.current !== null
         ? Math.max(0, Math.ceil((endTimeRef.current - Date.now()) / 1000))
-        : remainingSeconds;
+        : remainingSecondsRef.current;
     endTimeRef.current = null;
+    remainingSecondsRef.current = left;
     setRemainingSeconds(left);
     setStatus('paused');
     saveActiveTimer({
@@ -145,10 +152,11 @@ export function useSaladTimer(
       remainingSeconds: left,
       endTime: null,
     });
-  }, [itemId, remainingSeconds, totalSeconds]);
+  }, [itemId, totalSeconds]);
 
   const reset = useCallback(() => {
     endTimeRef.current = null;
+    remainingSecondsRef.current = totalSeconds;
     setRemainingSeconds(totalSeconds);
     setStatus('idle');
     saveActiveTimer({
@@ -181,6 +189,7 @@ export function useSaladTimer(
         0,
         Math.ceil((endTimeRef.current - Date.now()) / 1000),
       );
+      remainingSecondsRef.current = left;
       setRemainingSeconds(left);
 
       if (left <= 0) {

@@ -248,17 +248,6 @@ export function setAmbientVolume(volume: number): void {
 }
 
 export function stopAmbient(): void {
-  try {
-    if (state.ctx && state.masterGain) {
-      const now = state.ctx.currentTime;
-      state.masterGain.gain.cancelScheduledValues(now);
-      state.masterGain.gain.setValueAtTime(state.masterGain.gain.value, now);
-      state.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.15);
-    }
-  } catch {
-    // Ignore fade-out errors
-  }
-
   teardownNodes();
 }
 
