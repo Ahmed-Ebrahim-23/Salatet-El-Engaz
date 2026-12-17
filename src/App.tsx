@@ -1,7 +1,30 @@
+import { useState } from 'react';
+import { SaladGrid } from './components/SaladGrid';
+import { SaladTimer } from './components/SaladTimer';
+import { ALL_SALAD_ITEMS, type SaladItem } from './data/saladItems';
+import { clearActiveTimer, loadActiveTimer } from './utils/timerStorage';
+
+function resolveRestoredItem(): SaladItem | null {
+  const saved = loadActiveTimer();
+  if (!saved) {
+    return null;
+  }
+  return ALL_SALAD_ITEMS.find((item) => item.id === saved.itemId) ?? null;
+}
+
 export default function App() {
-  return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <h1 className="text-2xl font-bold">Salatet El-Engaz</h1>
-    </main>
+  const [selectedItem, setSelectedItem] = useState<SaladItem | null>(() =>
+    resolveRestoredItem(),
   );
+
+  const handleBack = () => {
+    clearActiveTimer();
+    setSelectedItem(null);
+  };
+
+  if (selectedItem) {
+    return <SaladTimer item={selectedItem} onBack={handleBack} />;
+  }
+
+  return <SaladGrid onSelect={setSelectedItem} />;
 }

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bowl-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <radialGradient id="tomato-top" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7A8F" />
+      <stop offset="100%" stop-color="#E11D48" />
+    </radialGradient>
+  </defs>
+  <!-- Back lettuce leaves -->
+  <circle cx="21" cy="24" r="11" fill="#4BB84E" />
+  <circle cx="43" cy="24" r="11" fill="#3B9E44" />
+  <circle cx="32" cy="20" r="12" fill="#6EDB5B" />
+  <!-- Tomato & golden/orange accents -->
+  <circle cx="24" cy="28" r="7.5" fill="url(#tomato-top)" />
+  <circle cx="41" cy="27" r="6.5" fill="#F5C518" />
+  <circle cx="33" cy="30" r="5.5" fill="#FF8A3D" />
+  <circle cx="17" cy="30" r="4.5" fill="#94ED6B" />
+  <!-- Bowl -->
+  <path
+    d="M8 31h48c0 14.5-10.7 25-24 25S8 45.5 8 31z"
+    fill="url(#bowl-grad)"
+  />
+  <rect x="6" y="29" width="52" height="5" rx="2.5" fill="#FFFFFF" />
+  <path
+    d="M21 53h22"
+    stroke="#94A3B8"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+</svg>
