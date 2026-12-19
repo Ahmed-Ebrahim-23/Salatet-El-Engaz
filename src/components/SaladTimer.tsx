@@ -7,6 +7,7 @@ import {
 import { useFullscreen } from '../hooks/useFullscreen';
 import { useSaladTimer } from '../hooks/useSaladTimer';
 import { useAmbientAudio, useSoundSettings } from '../hooks/useSoundSettings';
+import { SessionConfirmActions } from './SessionConfirmActions';
 import { TimerControls } from './TimerControls';
 import { TimerRing } from './TimerRing';
 import { TimerSoundMenu } from './TimerSoundMenu';
@@ -14,11 +15,12 @@ import { TimerSoundMenu } from './TimerSoundMenu';
 interface SaladTimerProps {
   item: SaladItem;
   onBack: () => void;
+  onConfirmSession: (item: SaladItem) => void;
 }
 
 const IGNORED_SPACE_TAGS = new Set(['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON']);
 
-export function SaladTimer({ item, onBack }: SaladTimerProps) {
+export function SaladTimer({ item, onBack, onConfirmSession }: SaladTimerProps) {
   const sound = useSoundSettings();
   const { remainingSeconds, progress, status, toggle, reset } = useSaladTimer(
     item.id,
@@ -35,9 +37,19 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
     onBack();
   }, [exitFullscreen, onBack]);
 
+  const handleConfirmSession = useCallback(() => {
+    void exitFullscreen();
+    onConfirmSession(item);
+  }, [exitFullscreen, onConfirmSession, item]);
+
+  const isCompleted = status === 'completed';
+
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.code === 'Space') {
+        if (isCompleted) {
+          return;
+        }
         const target = event.target as HTMLElement | null;
         if (target && IGNORED_SPACE_TAGS.has(target.tagName)) {
           return;
@@ -51,7 +63,7 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toggle, handleBack]);
+  }, [toggle, handleBack, isCompleted]);
 
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center px-6 py-10">
@@ -97,15 +109,23 @@ export function SaladTimer({ item, onBack }: SaladTimerProps) {
         item={item}
         remainingSeconds={remainingSeconds}
         progress={progress}
-        isCompleted={status === 'completed'}
+        isCompleted={isCompleted}
       />
 
-      <TimerControls
-        accentColor={item.color}
-        isRunning={isRunning}
-        onToggle={toggle}
-        onReset={reset}
-      />
+      {isCompleted ? (
+        <SessionConfirmActions
+          item={item}
+          onConfirm={handleConfirmSession}
+          onDiscard={reset}
+        />
+      ) : (
+        <TimerControls
+          accentColor={item.color}
+          isRunning={isRunning}
+          onToggle={toggle}
+          onReset={reset}
+        />
+      )}
     </main>
   );
 }
